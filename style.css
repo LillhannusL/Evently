@@ -34,19 +34,18 @@
 	--blue-800: oklch(45% 0.2 260);
 
 	/* Spacing */
-	--spacing-xs: 0.25rem;
+	--spacing: 0.25rem;
 	--spacing-s: 0.5rem;
 	--spacing-base: 1rem;
 	--spacing-l: 1.5rem;
 	--spacing-xl: 2rem;
 
 	/* Font-sizes */
-	/* https://freshjuice.dev/tools/font-size-clamp-generator/ */
-	/* --fs-small: clamp(0.75rem, 0.5rem + 1vw, 1rem);
-	--fs-base: clamp(1rem, 0.7rem + 1vw, 1.25rem);
-	--fs-large: clamp(1.25rem, 0.9rem + 3vw, 2rem);
-	--fs-xlarge: clamp(1.5rem, 1rem + 6vw, 3rem);
-	--fs-xxl: clamp(2rem, 1rem + 8vw, 4rem); */
+	--fs-small: clamp(0.75rem, 0.7rem + 0.2vw, 0.87rem);
+	--fs-base: clamp(1.12rem, 1.1rem + 0.25vw, 1.25rem);
+	--fs-large: clamp(1.37rem, 1.25rem + 0.6vw, 1.75rem);
+	--fs-xlarge: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+	--fs-xxl: clamp(2rem, 1.75rem + 1.2vw, 4rem);
 }
 
 /* ==========================================
@@ -140,7 +139,7 @@ https://www.youtube.com/watch?v=c13gpBrnGEw
 https://www.youtube.com/watch?v=cf-J4ffMBfo
 */
 .content-grid {
-	--padding-inline: calc(var(--spacing-xs) * 6);
+	--padding-inline: calc(var(--spacing) * 6);
 	--content-max-width: 75rem;
 	--breakout-max-width: 85rem;
 
@@ -191,6 +190,21 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	border: 0;
 }
 
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: var(--spacing-base);
+	z-index: 1000;
+	padding: var(--spacing-base);
+	background-color: var(--gray-50);
+	border: 2px solid var(--purple-200);
+
+	&:focus {
+		top: var(--spacing-base);
+		outline: 2px solid var(--purple-400);
+	}
+}
+
 .flow > * + * {
 	margin-top: var(--flow-spacing, 1em);
 }
@@ -212,19 +226,19 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	text-align: center;
 }
 
-.skip-link {
-	position: absolute;
-	top: -100px;
-	left: var(--spacing-base);
-	z-index: 1000;
-	padding: var(--spacing-base);
-	background-color: var(--gray-50);
-	border: 2px solid var(--purple-200);
+.purple-600 {
+	color: var(--purple-600);
+}
 
-	&:focus {
-		top: var(--spacing-base);
-		outline: 2px solid var(--purple-400);
-	}
+.p-2 {
+	padding: calc(var(--spacing) * 2);
+}
+.p-4 {
+	padding: calc(var(--spacing) * 4);
+}
+
+.p-inline-end {
+	padding-inline-end: calc(var(--spacing) * 4);
 }
 
 /* === BLOCKS === */
@@ -233,6 +247,8 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	background-color: var(--purple-600);
 	color: var(--purple-100);
 	border: none;
+	padding: calc(var(--spacing) * 4);
+	border-radius: 0.25rem;
 
 	&:hover,
 	&:focus-visible {
@@ -257,20 +273,17 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     MAIN
    ========================================== */
 
-.main-nav {
-	display: none;
-
-	@media (width >= 48rem) {
-		display: block;
-	}
-}
-
+/*** header  ***/
 .header {
 	padding-block: var(--spacing-base);
 	margin-block-end: var(--spacing-xl);
 
 	.button {
 		display: none;
+
+		@media (width >= 80rem) {
+			display: inline;
+		}
 	}
 }
 
@@ -288,6 +301,36 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	p {
 		font-size: var(--fs-large);
 		font-weight: 700;
+	}
+}
+
+.main-nav {
+	display: none;
+
+	@media (width >= 80rem) {
+		display: block;
+	}
+}
+
+.main-nav ul {
+	gap: calc(var(--spacing) * 6);
+
+	[aria-current='page'] {
+		color: var(--purple-600);
+	}
+}
+
+.main-nav a:hover,
+.main-nav:focus-visible {
+	color: var(--purple-600);
+	text-decoration: underline;
+}
+
+.menu-hamb {
+	display: inline;
+
+	@media (width >= 80rem) {
+		display: none;
 	}
 }
 
