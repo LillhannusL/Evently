@@ -35,10 +35,10 @@
 
 	/* Spacing */
 	--spacing: 0.25rem;
-	--spacing-s: 0.5rem;
-	--spacing-base: 1rem;
-	--spacing-l: 1.5rem;
-	--spacing-xl: 2rem;
+	--spacing-s: calc(var(--spacing) * 2);
+	--spacing-base: calc(var(--spacing) * 4);
+	--spacing-l: calc(var(--spacing) * 6);
+	--spacing-xl: calc(var(--spacing) * 8);
 
 	/* Font-sizes */
 	--fs-small: clamp(0.75rem, 0.7rem + 0.2vw, 0.87rem);
@@ -139,7 +139,7 @@ https://www.youtube.com/watch?v=c13gpBrnGEw
 https://www.youtube.com/watch?v=cf-J4ffMBfo
 */
 .content-grid {
-	--padding-inline: calc(var(--spacing) * 6);
+	--padding-inline: var(--spacing-l);
 	--content-max-width: 75rem;
 	--breakout-max-width: 85rem;
 
@@ -218,10 +218,6 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 
-.flex-flow {
-	display: flex;
-}
-
 .text-center {
 	text-align: center;
 }
@@ -231,14 +227,14 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 .p-2 {
-	padding: calc(var(--spacing) * 2);
+	padding: var(--spacing-s);
 }
 .p-4 {
-	padding: calc(var(--spacing) * 4);
+	padding: var(--spacing-base);
 }
 
 .p-inline-end {
-	padding-inline-end: calc(var(--spacing) * 4);
+	padding-inline-end: var(--spacing-base);
 }
 
 /* === BLOCKS === */
@@ -247,7 +243,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	background-color: var(--purple-600);
 	color: var(--purple-100);
 	border: none;
-	padding: calc(var(--spacing) * 4);
+	padding: var(--spacing-s);
 	border-radius: 0.25rem;
 
 	&:hover,
@@ -261,6 +257,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	border: 1px solid var(--purple-600);
 	background-color: transparent;
 	color: var(--purple-600);
+	padding-inline: 2rem;
 
 	&:hover,
 	&:focus-visible {
@@ -313,7 +310,8 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 .main-nav ul {
-	gap: calc(var(--spacing) * 6);
+	display: flex;
+	gap: var(--spacing-l);
 
 	[aria-current='page'] {
 		color: var(--purple-600);
@@ -336,15 +334,90 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
 .hero {
 	display: grid;
+	padding-block-end: var(--spacing-l);
+
+	span:first-child {
+		color: var(--purple-600);
+		background-color: var(--purple-200);
+		text-transform: uppercase;
+		font-weight: 700;
+		padding: var(--spacing-s);
+		justify-self: start;
+	}
+
+	h1 {
+		font-weight: 800;
+	}
+
+	p {
+		color: var(--gray-600);
+		font-size: var(--fs-base);
+		inline-size: 31ch;
+		padding-block-end: var(--spacing-base);
+	}
+}
+
+.btn-box {
+	display: flex;
+	flex-direction: column;
 	gap: var(--spacing-base);
+	padding-block-end: var(--spacing-base);
 
-	div {
-		display: grid;
-		gap: var(--spacing-s);
-		grid-template-columns: repeat(3, 1fr);
+	button:first-child {
+		width: max(250px, 25vw);
+	}
+	button:last-child {
+		width: max(200px, 15vw);
+	}
+}
 
-		img {
-			border-radius: 0.25rem;
+.bento-grid {
+	padding-block-end: var(--spacing-l);
+
+	display: grid;
+	gap: var(--spacing-s);
+	grid-template-columns: repeat(3, 1fr);
+
+	img {
+		border-radius: 0.25rem;
+		object-fit: cover;
+		aspect-ratio: 1 / 1;
+	}
+}
+
+@media (width >= 48rem) {
+	.bento-grid {
+		grid-template-columns: 2fr 1fr 1fr;
+		block-size: 20rem;
+
+		img:nth-child(2),
+		img:last-child {
+			aspect-ratio: 1 / 2;
+		}
+	}
+
+	.btn-box {
+		flex-direction: row;
+	}
+}
+
+@media (width >= 64rem) {
+	.hero {
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-base);
+	}
+
+	.bento-grid {
+		grid-template-columns: 2fr 1fr;
+		grid-template-rows: 1fr 1fr;
+
+		img:first-child {
+			grid-row: span 2;
+		}
+
+		img:nth-child(2),
+		img:last-child {
+			aspect-ratio: 1 / 1;
 		}
 	}
 }
@@ -353,6 +426,44 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
 .event-form {
 	background-color: var(--purple-100);
+	padding-block: var(--spacing-l);
+
+	h2 {
+		font-weight: 700;
+
+		padding-inline: var(--spacing-base);
+	}
+}
+
+form {
+	display: grid;
+	padding-inline: var(--spacing-base);
+
+	div:first-child {
+		padding-block-start: var(--spacing-l);
+	}
+
+	div {
+		display: grid;
+		padding-block-end: var(--spacing-base);
+
+		label {
+			font-weight: 600;
+			padding-block-end: var(--spacing-s);
+		}
+
+		input,
+		select {
+			padding-block: var(--spacing-s);
+			border: 1px solid var(--gray-400);
+			padding-inline: var(--spacing-s);
+			border-radius: 0.25rem;
+		}
+	}
+
+	button {
+		display:;
+	}
 }
 
 /* Popular events grid */
