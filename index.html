@@ -37,7 +37,7 @@
 				</div>
 
 				<nav aria-label="Main navigation" class="main-nav">
-					<ul class="flex-flow">
+					<ul>
 						<li><a href="#" aria-current="page">Hem</a></li>
 						<li><a href="#">Evenemang</a></li>
 						<li><a href="#">Kategorier</a></li>
@@ -46,6 +46,7 @@
 					</ul>
 				</nav>
 
+				<!-- Search & Hamburger Icons -->
 				<div>
 					<!-- Spyglass icon -->
 					<a href="#" aria-label="Search" class="p-inline-end">
@@ -90,31 +91,33 @@
 		<!-- Main content -->
 		<main id="main-content" class="flow content-grid">
 			<section class="hero">
-				<p>Upptäck. Upplev. Minns.</p>
+				<div class="info-box grid-flow">
+					<span>Upptäck. Upplev. Minns.</span>
+					<h1>Hitta lokala evenemang du kommer älska</h1>
+					<p>
+						Från konserter och marknader till workshops och familjeaktiviteter.
+						Upptäck vad som händer nära dig.
+					</p>
+					<div class="btn-box">
+						<button class="button">Utforska evenemang</button>
+						<button class="button" data-type="secondary">
+							Se helgens tips
+						</button>
+					</div>
+				</div>
 
-				<h1>Hitta lokala evenemang du kommer älska</h1>
-
-				<p>
-					Från konserter och marknader till workshops och familjeaktiviteter.
-					Upptäck vad som händer nära dig.
-				</p>
-
-				<button class="button">Utforska evenemang</button>
-
-				<button class="button" data-type="secondary">Se helgens tips</button>
-
-				<div>
-					<img src="https://picsum.photos/id/153/400/400" />
-					<img src="https://picsum.photos/id/192/400/400/" />
-					<img src="https://picsum.photos/id/158/400/400/" />
+				<div class="bento-grid">
+					<img src="https://picsum.photos/id/158/600/600/" />
+					<img src="https://picsum.photos/id/192/600/600/" />
+					<img src="https://picsum.photos/id/153/600/600" />
 				</div>
 			</section>
 
 			<!-- Find Event Form -->
 			<section class="event-form full-width">
 				<h2>Hitta rätt evenemang</h2>
-				<form action="#" method="get" class="grid-flow grid-flow_layout">
-					<div class="grid-flow">
+				<form action="#" method="get">
+					<div>
 						<label for="name">Sökord</label>
 						<input
 							type="text"
@@ -125,7 +128,7 @@
 						/>
 					</div>
 
-					<div class="grid-flow">
+					<div>
 						<label for="category">Kategori</label>
 						<select id="category" name="category">
 							<option value="all">Alla kategorier</option>
@@ -137,7 +140,7 @@
 						</select>
 					</div>
 
-					<div class="grid-flow">
+					<div>
 						<label for="date">Datum</label>
 						<input type="date" id="date" name="date" />
 					</div>
@@ -310,7 +313,7 @@
 				</p>
 
 				<!-- Socials icons -->
-				<div class="flex-flow">
+				<div>
 					<svg
 						width="20"
 						height="20"
