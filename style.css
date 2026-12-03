@@ -266,6 +266,17 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 /* === BLOCKS === */
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+
+	p {
+		font-size: var(--fs-large);
+		font-weight: 700;
+	}
+}
+
 .button {
 	cursor: pointer;
 	background-color: var(--purple-600);
@@ -280,6 +291,16 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	}
 }
 
+.circle-icon {
+	cursor: pointer;
+	inline-size: 4rem;
+	block-size: 4rem;
+	flex-shrink: 0;
+	padding: var(--spacing-base);
+	background-color: var(--mint-200);
+	border-radius: 50%;
+}
+
 /*** Exceptions ****/
 .button[data-type='secondary'] {
 	border: 1px solid var(--purple-600);
@@ -292,6 +313,11 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 		background-color: var(--purple-600);
 		color: contrast-color(var(--purple-600));
 	}
+}
+
+.circle-icon[data-type='secondary'] {
+	background-color: transparent;
+	border: 1px solid currentColor;
 }
 
 /* ==========================================
@@ -316,17 +342,6 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-}
-
-.logo {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-
-	p {
-		font-size: var(--fs-large);
-		font-weight: 700;
-	}
 }
 
 .main-nav {
@@ -603,10 +618,6 @@ form > div {
 .bottom-content {
 	background-color: var(--mint-50);
 	padding-block: var(--spacing-xl);
-
-	/* display: grid;
-	gap: var(--spacing-xl);
-	grid-template-columns: repeat(auto-fit, minmax(20ch, 1fr)); */
 }
 
 .info-container {
@@ -644,16 +655,49 @@ form > div {
 	}
 }
 
-.circle-icon {
-	inline-size: 4rem;
-	block-size: 4rem;
-	flex-shrink: 0;
-	padding: var(--spacing-base);
-	background-color: var(--mint-200);
-	border-radius: 50%;
-}
+/* FOOTER */
 
 footer {
+	display: grid;
 	background-color: var(--gray-900);
 	color: var(--gray-50);
+	padding-block: var(--spacing-xl);
+	padding-inline: var(--spacing-xl);
+
+	@media (width >= 64rem) {
+		grid-template-columns: 1fr 2fr;
+	}
+}
+
+.footer-text {
+	display: grid;
+	gap: var(--spacing-base);
+	color: var(--gray-300);
+	inline-size: max(30ch);
+
+	div:last-child {
+		margin-block-end: var(--spacing-l);
+		display: flex;
+		gap: var(--spacing-base);
+	}
+}
+
+.footer-links {
+	gap: var(--spacing-xl);
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	div > h5 {
+		text-transform: uppercase;
+		font-weight: 500;
+		letter-spacing: 0.1rem;
+		color: var(--gray-300);
+	}
+
+	div > nav {
+		ul {
+			li {
+				color: var(--gray-400);
+				padding-block-start: var(--spacing-base);
+			}
+		}
+	}
 }
