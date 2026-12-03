@@ -271,7 +271,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	align-items: center;
 	gap: 0.5rem;
 
-	p {
+	h2 {
 		font-size: var(--fs-large);
 		font-weight: 700;
 	}
@@ -375,9 +375,17 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	}
 }
 
+/*** HERO  ***/
+
 .hero {
 	display: grid;
+	gap: var(--spacing-l);
 	padding-block-end: var(--spacing-l);
+
+	@media (width >= 64rem) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+	}
 
 	span:first-child {
 		color: var(--purple-600);
@@ -395,7 +403,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	p {
 		color: var(--gray-600);
 		font-size: var(--fs-base);
-		inline-size: 31ch;
+		max-inline-size: 31ch;
 		padding-block-end: var(--spacing-base);
 	}
 }
@@ -407,60 +415,44 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	padding-block-end: var(--spacing-base);
 
 	button:first-child {
-		width: max(250px, 25vw);
+		width: min(100%, max(200px, 25vw));
 	}
 	button:last-child {
 		width: max(200px, 15vw);
 	}
 }
 
-.bento-grid {
-	padding-block-end: var(--spacing-l);
+/*** HERO IMG ***/
 
+.bento-grid {
 	display: grid;
 	gap: var(--spacing-s);
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 
 	img {
-		border-radius: 0.25rem;
+		inline-size: 100%;
 		object-fit: cover;
+		border-radius: 0.25rem;
 		aspect-ratio: 1 / 1;
 	}
-}
 
-@media (width >= 48rem) {
-	.bento-grid {
+	@media (width >= 40rem) {
 		grid-template-columns: 2fr 1fr 1fr;
-		block-size: 20rem;
+		aspect-ratio: 2 / 1;
 
-		img:nth-child(2),
-		img:last-child {
-			aspect-ratio: 1 / 2;
+		img {
+			aspect-ratio: auto;
+			block-size: 100%;
 		}
 	}
 
-	.btn-box {
-		flex-direction: row;
-	}
-}
-
-@media (width >= 64rem) {
-	.hero {
-		grid-template-columns: 1fr 1fr;
-		gap: var(--spacing-base);
-	}
-
-	.bento-grid {
+	@media (width >= 64rem) {
 		grid-template-columns: 2fr 1fr;
 		grid-template-rows: 1fr 1fr;
+		aspect-ratio: 3 / 2;
 
 		img:first-child {
 			grid-row: span 2;
-		}
-
-		img:nth-child(2),
-		img:last-child {
-			aspect-ratio: 1 / 1;
 		}
 	}
 }
@@ -541,7 +533,7 @@ form > div {
 	}
 }
 
-/* Popular events grid */
+/*** POPULAR EVENTS GRID ***/
 
 .popular-events {
 	div:first-child {
@@ -572,8 +564,6 @@ form > div {
 	border-radius: 0.5rem;
 	box-shadow: 0.25rem 0.25rem 0.5rem var(--indigo-100);
 
-	overflow: hidden;
-
 	> * {
 		padding-block-end: var(--spacing-base);
 		padding-inline: var(--spacing-base);
@@ -584,7 +574,6 @@ form > div {
 		border-start-end-radius: 0.5rem;
 		padding-inline: 0;
 
-		display: block;
 		width: 100%;
 	}
 
@@ -673,7 +662,7 @@ footer {
 	display: grid;
 	gap: var(--spacing-base);
 	color: var(--gray-300);
-	inline-size: max(30ch);
+	inline-size: min(100%, max(30ch, 2vw));
 
 	div:last-child {
 		margin-block-end: var(--spacing-l);
