@@ -238,8 +238,8 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 	color: var(--purple-600);
 }
 
-.bg-emerald-100 {
-	background-color: var(--emerald-100);
+.bg-mint-50 {
+	background-color: var(--mint-50);
 }
 .bg-orange-100 {
 	background-color: var(--orange-100);
@@ -582,7 +582,7 @@ form > div {
 	}
 
 	p {
-		color: var(--gray-400);
+		color: var(--gray-600);
 	}
 }
 
@@ -598,7 +598,7 @@ form > div {
 	}
 
 	p {
-		color: var(--gray-400);
+		color: var(--gray-600);
 	}
 }
 
@@ -674,7 +674,7 @@ footer {
 .footer-links {
 	gap: var(--spacing-xl);
 	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-	div > h5 {
+	div > h3 {
 		text-transform: uppercase;
 		font-weight: 500;
 		letter-spacing: 0.1rem;
